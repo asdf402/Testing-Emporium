@@ -22,9 +22,9 @@
 
         public string Name { get; private set; }
 
-        public int Quality { get; private set; }
+        public int Quality { get; set; }
 
-        public int Quantity { get; private set; }
+        public int Quantity { get; set; }
 
         public DateOnly Added { get; private set; }
 

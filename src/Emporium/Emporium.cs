@@ -14,7 +14,31 @@ namespace Emporium
 
         public uint ToxicItemCount { get; set; }
 
-        public void AddItem(
+        public void AddLegendaryItem(
+            string name,
+            string suffix,
+            int quality,
+            DateOnly added,
+            decimal initialPrice,
+            string priceFormula)
+        {
+            if (quality == 70)
+            {
+                this.Items.Add(new LegendaryItem(
+                    name,
+                    suffix,
+                    quality,
+                    added,
+                    initialPrice,
+                    priceFormula));
+            }
+            else
+            {
+                throw new ArgumentOutOfRangeException("items quality is too low");
+            }
+        }
+
+        public void AddPerishableItem(
             string name,
             int quality,
             int quantity,
@@ -23,6 +47,50 @@ namespace Emporium
             string priceFormula,
             int sellIn)
         {
+            if (initialPrice < 0)
+            {
+                this.Items.Add(new ToxicItem(
+                    name,
+                    quality,
+                    quantity,
+                    added,
+                    sellIn,
+                    initialPrice,
+                    priceFormula));
+            }
+            else if (name.StartsWith("Limited"))
+            {
+                this.Items.Add(new LimitedItem(
+                    name,
+                    quality,
+                    quantity,
+                    added,
+                    sellIn,
+                    initialPrice,
+                    priceFormula));
+            }
+            else if (name.StartsWith("Vintage"))
+            {
+                this.Items.Add(new AgedItem(
+                    name,
+                    quality,
+                    quantity,
+                    added,
+                    sellIn,
+                    initialPrice,
+                    priceFormula));
+            }
+            else
+            {
+                this.Items.Add(new NormalItem(
+                    name,
+                    quality,
+                    quantity,
+                    added,
+                    sellIn,
+                    initialPrice,
+                    priceFormula));
+            }
         }
 
         public List<IItem> SortItem(List<IItem> items, SortOption sortOption, SortDirection sortDirection)
@@ -41,8 +109,7 @@ namespace Emporium
                     items.OrderBy(item => this.CalculatePrice(item));
                     break;
                 case SortOption.SellIn:
-                    items.OrderBy(Item => Item.SellIn)
-                         .ToList();
+                    items.OrderBy(item => item.SellIn);
                     break;
             }
 
@@ -60,7 +127,7 @@ namespace Emporium
             return string.Empty;
         }
 
-        public void SellItem(IItem item, int quantity)
+        public void SellItem(IItem item, int quantity, DateOnly added)
         {
             // todo: implement item selling system (decrease quantity, calculate profit, etc.)
         }
@@ -70,88 +137,7 @@ namespace Emporium
             // todo: implement system to update quality of item
         }
 
-        private IItem CreateLegendaryItem(
-            string name,
-            string suffix,
-            int quality,
-            int quantity,
-            DateOnly added,
-            decimal initialPrice,
-            string priceFormula,
-            int sellIn)
-        {
-            if (quality == 70)
-            {
-                return new LegendaryItem(
-                    name,
-                    suffix,
-                    quality,
-                    quantity,
-                    added,
-                    sellIn,
-                    initialPrice,
-                    priceFormula);
-            }
-            else
-            {
-                throw new ArgumentOutOfRangeException("items quality is too low");
-            }
-        }
 
-        private IItem CreatePerishableItem(
-            string name,
-            int quality,
-            int quantity,
-            DateOnly added,
-            decimal initialPrice,
-            string priceFormula,
-            int sellIn)
-        {
-            if (initialPrice < 0)
-            {
-                return new TocixItem(
-                    name,
-                    quality,
-                    quantity,
-                    added,
-                    sellIn,
-                    initialPrice,
-                    priceFormula);
-            }
-
-            if (name.StartsWith("Limited"))
-            {
-                return new LimitedItem(
-                    name,
-                    quality,
-                    quantity,
-                    added,
-                    sellIn,
-                    initialPrice,
-                    priceFormula);
-            }
-
-            if (name.StartsWith("Vintage"))
-            {
-                return new AgedItem(
-                    name,
-                    quality,
-                    quantity,
-                    added,
-                    sellIn,
-                    initialPrice,
-                    priceFormula);
-            }
-
-            return new NormalItem(
-                name,
-                quality,
-                quantity,
-                added,
-                sellIn,
-                initialPrice,
-                priceFormula);
-        }
 
         private decimal CalculatePrice(IItem item)
         {

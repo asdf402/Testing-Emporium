@@ -426,3 +426,4 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+/tests/Emporium.Tests/ItemTests/MutualExclusivityTests.cs

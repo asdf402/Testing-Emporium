@@ -1,9 +1,9 @@
 ﻿
 namespace Emporium.Items
 {
-    public class TocixItem : PerishableItem
+    public class ToxicItem : PerishableItem
     {
-        public TocixItem(
+        public ToxicItem(
             string name,
             int quality,
             int quantity,

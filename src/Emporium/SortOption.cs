@@ -1,4 +1,4 @@
-﻿namespace Emporium.Items
+﻿namespace Emporium
 {
     public enum SortOption
     {

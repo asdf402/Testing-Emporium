@@ -13,7 +13,5 @@
             : base(name, quality, quantity, added, sellIn, initialPrice, priceFormula)
         {
         }
-
-        public DateOnly SellByDate { get; private set; }
     }
 }
