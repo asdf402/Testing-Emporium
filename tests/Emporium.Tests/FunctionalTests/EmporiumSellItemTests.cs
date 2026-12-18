@@ -44,6 +44,7 @@ namespace Emporium.Tests.FunctionalTests
                 emporium.SellItem(item, 1, new DateOnly(2024, 5, 4)));
         }
 
+        [Fact]
         public void SellItem_When_Requested_Quantity_Is_Zero_Should_Throw_ArgumentOutOfRangeException()
         {
             var emporium = new Emporium();
@@ -63,6 +64,7 @@ namespace Emporium.Tests.FunctionalTests
                 emporium.SellItem(item, 0, addedDate));
         }
 
+        [Fact]
         public void SellItem_Should_Lower_Quantity_Of_Sold_Item()
         {
             var emporium = new Emporium();
@@ -83,6 +85,7 @@ namespace Emporium.Tests.FunctionalTests
             Assert.Equal(7, item.Quantity);
         }
 
+        [Fact]
         public void SellItem_When_Requested_Quantity_Is_Bigger_Then_Stocked_Should_Throw_ArgumentOutOfRangeException()
         {
             var emporium = new Emporium();

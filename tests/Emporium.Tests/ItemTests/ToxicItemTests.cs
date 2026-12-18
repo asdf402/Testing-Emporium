@@ -21,6 +21,7 @@ namespace Emporium.Tests.ItemTests
             Assert.Equal(addedName, item.Name);
         }
 
+        [Fact]
         public void ToxicItem_Constructor_Sets_Quality_Correctly()
         {
             var addedQuality = 14;
@@ -37,6 +38,7 @@ namespace Emporium.Tests.ItemTests
             Assert.Equal(addedQuality, item.Quality);
         }
 
+        [Fact]
         public void ToxicItem_Constructor_Sets_Quantity_Correctly()
         {
             var addedQuantity = 2;
@@ -53,6 +55,7 @@ namespace Emporium.Tests.ItemTests
             Assert.Equal(addedQuantity, item.Quantity);
         }
 
+        [Fact]
         public void ToxicItem_Constructor_Sets_AddedDate_Correctly()
         {
             var addedDate = new DateOnly(2026, 01, 07);
@@ -69,6 +72,7 @@ namespace Emporium.Tests.ItemTests
             Assert.Equal(addedDate, item.Added);
         }
 
+        [Fact]
         public void ToxicItem_Constructor_Sets_SellIn_Correctly()
         {
             var addedSellIn = 4;
@@ -85,6 +89,7 @@ namespace Emporium.Tests.ItemTests
             Assert.Equal(addedSellIn, item.SellIn);
         }
 
+        [Fact]
         public void ToxicItem_Constructor_Sets_InitialPrice_Correctly()
         {
             var addedInitialPrice = -2.2m;
@@ -117,6 +122,7 @@ namespace Emporium.Tests.ItemTests
             Assert.Equal(addedPriceFormula, item.PriceFormula);
         }
 
+        [Fact]
         public void ToxicItem_SetQualityToZero_Should_Throw_ArgumentOutOfRangeException()
         {
             var addedQuality = 0;
@@ -134,6 +140,7 @@ namespace Emporium.Tests.ItemTests
             });
         }
 
+        [Fact]
         public void ToxicItem_SetQualityTo70_Should_Throw_ArgumentOutOfRangeException()
         {
             var addedQuality = 70;
@@ -151,6 +158,7 @@ namespace Emporium.Tests.ItemTests
             });
         }
 
+        [Fact]
         public void ToxicItem_SetQuantityToZero_Shoud_Throw_ArgumentOutOfRangeException()
         {
             var addedQuantity = 0;
@@ -168,6 +176,7 @@ namespace Emporium.Tests.ItemTests
             });
         }
 
+        [Fact]
         public void ToxicItem_SetSellInToZero_Shoud_Throw_ArgumentOutOfRangeException()
         {
             var addedSellIn = 0;
@@ -185,6 +194,7 @@ namespace Emporium.Tests.ItemTests
             });
         }
 
+        [Fact]
         public void ToxicItem_SetInitialPriceToOne_Shoud_Throw_ArgumentOutOfRangeException()
         {
             var addedInitialPrice = 1;
@@ -202,6 +212,7 @@ namespace Emporium.Tests.ItemTests
             });
         }
 
+        [Fact]
         public void ToxicItem_SetPriceFormulaToEmptyString_Shoud_Throw_ArgumentOutOfRangeException()
         {
             Assert.Throws<ArgumentOutOfRangeException>(() =>

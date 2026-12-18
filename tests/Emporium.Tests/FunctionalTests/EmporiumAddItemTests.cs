@@ -23,6 +23,7 @@ namespace Emporium.Tests.FunctionalTests
             Assert.IsType<NormalItem>(item);
         }
 
+        [Fact]
         public void AddPerishableItem_Adds_ToxicItem_When_Input_Is_Valid()
         {
             var emporium = new Emporium();
@@ -40,6 +41,7 @@ namespace Emporium.Tests.FunctionalTests
             Assert.IsType<ToxicItem>(item);
         }
 
+        [Fact]
         public void AddPerishableItem_Adds_AgedItem_When_Input_Is_Valid()
         {
             var emporium = new Emporium();
@@ -57,6 +59,7 @@ namespace Emporium.Tests.FunctionalTests
             Assert.IsType<AgedItem>(item);
         }
 
+        [Fact]
         public void AddPerishableItem_Adds_LimitedItem_When_Input_Is_Valid()
         {
             var emporium = new Emporium();
@@ -74,6 +77,7 @@ namespace Emporium.Tests.FunctionalTests
             Assert.IsType<LimitedItem>(item);
         }
 
+        [Fact]
         public void AddLegendaryItem_Adds_LegendaryItem_When_Input_Is_Valid()
         {
             var emporium = new Emporium();

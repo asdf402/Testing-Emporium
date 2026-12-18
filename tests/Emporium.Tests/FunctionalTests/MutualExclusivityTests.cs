@@ -22,6 +22,7 @@ namespace Emporium.Tests.FunctionalTests
             Assert.IsType<ToxicItem>(item);
         }
 
+        [Fact]
         public void Create_LimitedItem_With_Negative_Price_Should_Be_ToxicItem()
         {
             var emporium = new Emporium();

@@ -58,6 +58,7 @@ namespace Emporium.Tests.FunctionalTests
             Assert.Equal("Bread", result[0].Name);
         }
 
+        [Fact]
         public void SortItem_Should_Sort_By_Quality_Ascending()
         {
             var emporium = new Emporium();
@@ -69,6 +70,7 @@ namespace Emporium.Tests.FunctionalTests
             Assert.Equal(14, result[2].Quality);
         }
 
+        [Fact]
         public void SortItem_Should_Sort_By_Price_Ascending()
         {
             var emporium = new Emporium();
@@ -80,6 +82,7 @@ namespace Emporium.Tests.FunctionalTests
             Assert.Equal(300m, result[2].InitialPrice);
         }
 
+        [Fact]
         public void SortItem_Should_Sort_By_SellIn_Ascending()
         {
             var emporium = new Emporium();
